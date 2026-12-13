@@ -1,6 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500&family=Readex+Pro:wght@300;400&family=Red+Hat+Mono:wght@300;400&display=swap');
 @import 'tailwindcss';
 
 @theme {
@@ -11,14 +9,21 @@
   --color-accent: #a8646f;
   --color-accent-deep: #8a4f58;
   --color-accent-pale: #d9a3ac;
-  --font-display: 'Space Grotesk', sans-serif;
-  --font-mono: 'Space Mono', monospace;
-  --font-body: 'Inter', sans-serif;
+  --font-display: 'Urbanist', sans-serif;
+  --font-mono: 'Red Hat Mono', monospace;
+  --font-body: 'Readex Pro', sans-serif;
+  /* lighter weights, airier spacing */
+  --font-weight-medium: 400;
+  --font-weight-bold: 500;
+  --tracking-tight: 0.02em;
+  --tracking-wide: 0.04em;
 }
 
 html, body {
   margin: 0;
   background-color: var(--color-bg);
+  font-weight: 300;
+  letter-spacing: 0.01em;
 }
 
 #root {

@@ -1,5 +1,5 @@
 const BIO_TEXT = 
-"Working in AI to tackle problems that used to be too messy to touch. I like working on things that require depth and feel fulfilling. Ultimately, I want to contribute back to the world more than I take."
+"working in AI to tackle problems that used to be too messy to touch. i like working on things that require depth and feel fulfilling. ultimately, i want to contribute back to the world more than i take."
 
 export default function Bio() {
   return (

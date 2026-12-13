@@ -7,9 +7,9 @@ interface Link {
 }
 
 const LINKS: Link[] = [
-  { label: 'GitHub', href: 'https://github.com/Teekyy', newTab: true },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/prateekkapoor3/', newTab: true },
-  { label: 'Resume', href: '/Prateek Kapoor - Resume.pdf', newTab: true },
+  { label: 'github', href: 'https://github.com/Teekyy', newTab: true },
+  { label: 'linkedin', href: 'https://www.linkedin.com/in/prateekkapoor3/', newTab: true },
+  { label: 'resume', href: '/Prateek Kapoor - Resume.pdf', newTab: true },
 ]
 
 export default function LinksList() {

@@ -15,9 +15,7 @@ export default function App() {
 
       <div className="relative z-20 flex h-dvh items-center pointer-events-none p-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] md:p-16">
         <div className="pointer-events-auto w-full max-w-[520px] 2xl:max-w-[640px]">
-          <NameHeading name="Prateek Kapoor" title="Software Engineer" tag="Applied AI" />
-
-          <div className="mb-7 h-px w-8 bg-white/10" />
+          <NameHeading name="prateek kapoor" title="software engineer" tag="applied AI" />
 
           <Bio />
           <CurrentlyLine />

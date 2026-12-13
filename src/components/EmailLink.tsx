@@ -36,7 +36,7 @@ export default function EmailLink() {
         onClick={() => setIsOpen((open) => !open)}
         className="font-body text-[13px] 2xl:text-[15px] text-muted tracking-wide bg-transparent border-none p-0 cursor-pointer transition-colors hover:text-accent-deep"
       >
-        Email
+        email
       </button>
 
       {isOpen && (
@@ -48,13 +48,13 @@ export default function EmailLink() {
               isCopied ? 'text-accent-deep' : 'text-body hover:text-accent'
             }`}
           >
-            {isCopied ? 'Copied!' : 'Copy'}
+            {isCopied ? 'copied!' : 'copy'}
           </button>
           <a
             href={`mailto:${EMAIL}`}
             className="block font-mono text-[12px] tracking-wide px-3 py-1.5 text-muted no-underline transition-colors hover:text-accent"
           >
-            Send Email
+            send email
           </a>
         </div>
       )}
