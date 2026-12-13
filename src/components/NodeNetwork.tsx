@@ -83,6 +83,7 @@ export default function NodeNetwork({ width, height }: NodeNetworkProps) {
     context.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0)
 
     let animationFrameId = 0
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
     const drawFrame = (currentTimestamp: number) => {
       context.clearRect(0, 0, width, height)
@@ -93,27 +94,31 @@ export default function NodeNetwork({ width, height }: NodeNetworkProps) {
         Math.sqrt((width * height) / nodes.length) * LINK_DISTANCE_FACTOR,
       )
 
-      // Move every node
-      for (const node of nodes) {
-        node.x += node.velocityX
-        node.y += node.velocityY
-        if (node.x > width || node.x < -LEFT_FADE_ZONE) node.velocityX *= -1
-        if (node.y < 0 || node.y > height) node.velocityY *= -1
+      // Move every node, unless the OS asks for reduced motion
+      if (!reducedMotion.matches) {
+        for (const node of nodes) {
+          node.x += node.velocityX
+          node.y += node.velocityY
+          if (node.x > width || node.x < -LEFT_FADE_ZONE) node.velocityX *= -1
+          if (node.y < 0 || node.y > height) node.velocityY *= -1
 
-        if (mousePosition.isActive) {
-          const deltaX = node.x - mousePosition.x
-          const deltaY = node.y - mousePosition.y
-          const distance = Math.hypot(deltaX, deltaY)
-          if (distance < MOUSE_DISTANCE && distance > 0.1) {
-            const pullStrength = (1 - distance / MOUSE_DISTANCE) * 0.7
-            node.x += (deltaX / distance) * pullStrength
-            node.y += (deltaY / distance) * pullStrength
+          if (mousePosition.isActive) {
+            const deltaX = node.x - mousePosition.x
+            const deltaY = node.y - mousePosition.y
+            const distance = Math.hypot(deltaX, deltaY)
+            if (distance < MOUSE_DISTANCE && distance > 0.1) {
+              const pullStrength = (1 - distance / MOUSE_DISTANCE) * 0.7
+              node.x += (deltaX / distance) * pullStrength
+              node.y += (deltaY / distance) * pullStrength
+            }
           }
         }
       }
 
       // 1 = fully visible, 0 = invisible at/past the left boundary
       const edgeFade = nodes.map((node) => Math.max(0, Math.min(1, node.x / LEFT_FADE_ZONE)))
+
+      if (reducedMotion.matches) pulsesRef.current = []
 
       // Drop any pulse that has finished fading out.
       pulsesRef.current = pulsesRef.current.filter(
@@ -127,6 +132,7 @@ export default function NodeNetwork({ width, height }: NodeNetworkProps) {
       )
       const pulseIntervalMs = PULSE_INTERVAL_MS * (MIN_CONCURRENT_PULSES / maxConcurrentPulses)
       if (
+        !reducedMotion.matches &&
         !mousePosition.isActive &&
         currentTimestamp - lastPulseTimestampRef.current > pulseIntervalMs &&
         pulsesRef.current.length < maxConcurrentPulses
