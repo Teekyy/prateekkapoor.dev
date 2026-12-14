@@ -17,6 +17,8 @@
   --font-weight-bold: 500;
   --tracking-tight: 0.02em;
   --tracking-wide: 0.04em;
+  /* very wide monitors */
+  --breakpoint-3xl: 140rem;
 }
 
 html, body {
