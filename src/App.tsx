@@ -1,27 +1,33 @@
-import NameHeading from './components/NameHeading'
-import Bio from './components/Bio'
-import CurrentlyLine from './components/CurrentlyLine'
-import LinksList from './components/LinksList'
-import GraphCanvas from './components/GraphCanvas'
+import { createBrowserRouter, Navigate, Outlet, ScrollRestoration } from 'react-router'
+import { RouterProvider } from 'react-router/dom'
+import Home from './components/Home'
 import NoiseOverlay from './components/NoiseOverlay'
 
-export default function App() {
+function Layout() {
   return (
-    <div className="relative min-h-dvh w-full bg-bg text-heading">
+    <div className="relative min-h-dvh w-full bg-bg font-body text-heading">
       <NoiseOverlay />
-      <div className="absolute top-0 right-0 z-10 h-dvh w-[54vw]">
-        <GraphCanvas />
-      </div>
-
-      <div className="relative z-20 flex h-dvh items-center pointer-events-none p-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] md:p-16">
-        <div className="pointer-events-auto w-full max-w-[520px] 2xl:max-w-[640px]">
-          <NameHeading name="prateek kapoor" title="software engineer" tag="applied AI" />
-
-          <Bio />
-          <CurrentlyLine />
-          <LinksList />
-        </div>
-      </div>
+      <Outlet />
+      <ScrollRestoration />
     </div>
   )
+}
+
+const router = createBrowserRouter([
+  {
+    element: <Layout />,
+    children: [
+      { path: '/', element: <Home /> },
+      {
+        path: '/projects/:slug',
+        lazy: async () => ({ Component: (await import('./components/ProjectPage')).default }),
+        HydrateFallback: () => null,
+      },
+      { path: '*', element: <Navigate to="/" replace /> },
+    ],
+  },
+])
+
+export default function App() {
+  return <RouterProvider router={router} />
 }

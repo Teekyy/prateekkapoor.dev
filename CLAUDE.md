@@ -85,9 +85,11 @@ evoking embedding spaces and knowledge graphs. It's a resizable component
 
 ## Site scope
 
-Built: a single-page intro (name, title, bio, status line, links, node network).
+Built: the home page (intro, then a projects timeline) and a page per project.
+The timeline is only for projects. Filtered-out projects are blurred and dimmed
+on purpose, an exception to the blur and contrast rules.
 
-Ideas, not committed: projects, blog, photography page, interview chat bot,
+Ideas, not committed: blog, photography page, interview chat bot,
 calendar booking, and a wireframe human figure in the node/line style.
 
 ## Implementation
@@ -96,7 +98,9 @@ calendar booking, and a wireframe human figure in the node/line style.
   `src/components/`, composed in `src/App.tsx`.
 - Color, font, weight and tracking tokens are in `src/index.css`; `font-medium`
   and `font-bold` are deliberately remapped lighter.
-- No routing or state library until the site needs one.
+- Routing is React Router, set up in `src/App.tsx`. No state library until the
+  site needs one.
+- Each project is a Markdown file in `src/content/projects/`; copy `_template.md`.
 - `npm run dev` for development; `docker compose up -d --build` for the production
   build.
 - Code comments are concise, two lines at most.

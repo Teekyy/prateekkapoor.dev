@@ -1,0 +1,12 @@
+---
+title: vector chunker
+date: 2023-06
+summary: filler text, one or two sentences about what this project is and why i built it.
+labels: [python, chunking, RAG]
+---
+
+filler text for the project page.
+
+## what i learned
+
+more filler text, to be replaced with the real write-up.

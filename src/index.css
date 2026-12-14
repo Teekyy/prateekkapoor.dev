@@ -29,3 +29,18 @@ html, body {
 #root {
   min-height: 100dvh;
 }
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--color-accent-pale);
+}
+
+/* project page text */
+.markdown { @apply font-body text-base leading-relaxed text-body; }
+.markdown > * + * { @apply mt-4; }
+.markdown h2 { @apply mt-10 font-display text-[22px] font-medium tracking-tight text-heading; }
+.markdown a { @apply text-accent-pale underline; }
+.markdown ul { @apply list-disc pl-6; }
+.markdown ol { @apply list-decimal pl-6; }
+.markdown code { @apply font-mono text-sm; }
+.markdown pre { @apply overflow-x-auto; }
+.markdown img { @apply max-w-full; }
