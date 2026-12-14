@@ -7,8 +7,8 @@ import ProjectSummary, { lockClass, type ProjectViewProps } from './ProjectSumma
 const PROJECT_TRACK = '280px'
 const GAP_TRACK = '64px'
 
-// A gap marker leads the line, and stands in for any skipped years
-const hasGapBefore = (index: number) => index === 0 || projects[index].year - projects[index - 1].year > 1
+// A gap marker stands in for skipped years
+const hasGapBefore = (index: number) => index > 0 && projects[index].year - projects[index - 1].year > 1
 
 export default function ProjectTimeline({ isMatch, activeSlug, onActivate }: ProjectViewProps) {
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -33,7 +33,7 @@ export default function ProjectTimeline({ isMatch, activeSlug, onActivate }: Pro
   return (
     <div
       ref={scrollRef}
-      className="overflow-x-auto py-2 [scrollbar-color:var(--color-muted)_transparent] [scrollbar-width:thin] [mask-image:linear-gradient(90deg,transparent,#000_64px,#000_calc(100%-64px),transparent)]"
+      className="overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(90deg,transparent,#000_64px,#000_calc(100%-64px),transparent)]"
     >
       <div
         className="grid w-max min-w-full gap-x-10"
