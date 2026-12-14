@@ -1,5 +1,5 @@
 import { projects } from '../lib/projects'
-import ProjectSummary, { lockClass, type ProjectViewProps } from './ProjectSummary'
+import ProjectSummary, { flightStyle, lockClass, type ProjectViewProps } from './ProjectSummary'
 
 const newestFirst = [...projects].reverse()
 
@@ -16,8 +16,8 @@ export default function ProjectList({ isMatch, activeSlug, onActivate }: Project
             onMouseEnter={() => onActivate(project.slug)}
             className={`flex gap-8 ${lockClass(match)}`}
           >
-            <span className="w-12 shrink-0 pt-1.5 font-mono text-sm text-muted">{project.year}</span>
-            <div className="relative flex-1">
+            <span className="w-12 shrink-0 pt-1.5 font-mono text-sm text-muted" style={flightStyle(`year-${project.slug}`)}>{project.year}</span>
+            <div className="relative flex-1" style={flightStyle(`project-${project.slug}`)}>
               <ProjectSummary
                 project={project}
                 isActive={match && activeSlug === project.slug}

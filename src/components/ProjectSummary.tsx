@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router'
 import type { Project } from '../lib/projects'
 
@@ -10,6 +11,9 @@ export interface ProjectViewProps {
 // Filtered-out projects stay in place, locked behind a blur
 export const lockClass = (isMatch: boolean) =>
   `transition-[filter,opacity] duration-200 motion-reduce:transition-none ${isMatch ? '' : 'blur-[4px] opacity-40 pointer-events-none select-none'}`
+
+// Matching names in both views let the browser animate between them
+export const flightStyle = (name: string) => ({ viewTransitionName: name, viewTransitionClass: 'project' }) as CSSProperties
 
 interface ProjectSummaryProps {
   project: Project

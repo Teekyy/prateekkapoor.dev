@@ -154,7 +154,7 @@ export default function HandCanvas() {
     const shown = new Map<number, number>()
     context.setTransform(ratio, 0, 0, ratio, 0, 0)
 
-    const scale = isPhone ? Math.min(width * SCALE_FACTOR, room / 0.16) : Math.min(width, height * 0.8) * SCALE_FACTOR
+    const scale = isPhone ? Math.min(width * SCALE_FACTOR, room / 0.16) : Math.min(width, window.innerHeight * 0.8) * SCALE_FACTOR
     const nodeIds = pickNodes(NODE_GAP / scale)
     const restPinch = project(rotate(pinch, 0), scale, { x: 0, y: 0 })
     const restElbow = project(rotate(elbowCenter, 0), scale, { x: 0, y: 0 })

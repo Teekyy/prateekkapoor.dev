@@ -46,3 +46,8 @@ a:focus-visible, button:focus-visible {
 .markdown code { @apply font-mono text-sm; }
 .markdown pre { @apply overflow-x-auto; }
 .markdown img { @apply max-w-full; }
+
+/* timeline and list switch; snapshots keep their size so text never stretches */
+::view-transition-group(*) { animation-duration: 300ms; animation-timing-function: ease-in-out; }
+::view-transition-old(*.project),
+::view-transition-new(*.project) { width: 100%; height: 100%; object-fit: none; object-position: left top; overflow: visible; }

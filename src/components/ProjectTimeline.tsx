@@ -1,8 +1,8 @@
-import { Fragment, useEffect, useRef } from 'react'
+import { Fragment, useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router'
 import { projects } from '../lib/projects'
 import ProjectNode from './ProjectNode'
-import ProjectSummary, { lockClass, type ProjectViewProps } from './ProjectSummary'
+import ProjectSummary, { flightStyle, lockClass, type ProjectViewProps } from './ProjectSummary'
 
 const PROJECT_TRACK = '280px'
 const GAP_TRACK = '64px'
@@ -14,7 +14,7 @@ export default function ProjectTimeline({ isMatch, activeSlug, onActivate }: Pro
   const scrollRef = useRef<HTMLDivElement>(null)
 
   // Start at the most recent end
-  useEffect(() => {
+  useLayoutEffect(() => {
     const scroller = scrollRef.current
     if (scroller) scroller.scrollLeft = scroller.scrollWidth
   }, [])
@@ -69,13 +69,13 @@ export default function ProjectTimeline({ isMatch, activeSlug, onActivate }: Pro
                 inert={!match}
                 onMouseEnter={activate}
                 className={`relative py-4 ${isAbove ? 'row-start-1 self-end' : 'row-start-3 self-start'} ${lockClass(match)}`}
-                style={{ gridColumn }}
+                style={{ gridColumn, ...flightStyle(`project-${project.slug}`) }}
               >
                 <ProjectSummary project={project} isActive={isActive} onActivate={onActivate} linkClassName="after:absolute after:inset-0" />
               </div>
               <span
                 className={`py-1 font-mono text-sm text-muted ${isAbove ? 'row-start-3 self-start' : 'row-start-1 self-end'} ${lockClass(match)}`}
-                style={{ gridColumn }}
+                style={{ gridColumn, ...flightStyle(`year-${project.slug}`) }}
               >
                 {project.year}
               </span>
