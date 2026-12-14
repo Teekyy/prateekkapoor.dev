@@ -1,26 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
+import useElementSize from '../lib/useElementSize'
 import NodeNetwork from './NodeNetwork'
 
 export default function GraphCanvas() {
-  const wrapperRef = useRef<HTMLDivElement>(null)
-  const [size, setSize] = useState({ width: 0, height: 0 })
-
-  useEffect(() => {
-    const wrapperElement = wrapperRef.current
-    if (!wrapperElement) return
-
-    const observer = new ResizeObserver((entries) => {
-      const { width, height } = entries[0].contentRect
-      setSize({ width: Math.round(width), height: Math.round(height) })
-    })
-    observer.observe(wrapperElement)
-
-    return () => observer.disconnect()
-  }, [])
+  const { ref, width, height } = useElementSize<HTMLDivElement>()
 
   return (
-    <div ref={wrapperRef} className="w-full h-full select-none">
-      {size.width > 0 && <NodeNetwork width={size.width} height={size.height} />}
+    <div ref={ref} className="w-full h-full select-none">
+      {width > 0 && <NodeNetwork width={width} height={height} />}
     </div>
   )
 }

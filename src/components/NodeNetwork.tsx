@@ -29,9 +29,11 @@ interface Pulse {
 interface NodeNetworkProps {
   width: number
   height: number
+  // pins one node in place so something can attach to it
+  anchor?: { x: number; y: number }
 }
 
-export default function NodeNetwork({ width, height }: NodeNetworkProps) {
+export default function NodeNetwork({ width, height, anchor }: NodeNetworkProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   // Refs, not state: we draw directly to the canvas each frame ourselves.
@@ -114,6 +116,8 @@ export default function NodeNetwork({ width, height }: NodeNetworkProps) {
           }
         }
       }
+
+      if (anchor && nodes[0]) Object.assign(nodes[0], anchor)
 
       // 1 = fully visible, 0 = invisible at/past the left boundary
       const edgeFade = nodes.map((node) => Math.max(0, Math.min(1, node.x / LEFT_FADE_ZONE)))
