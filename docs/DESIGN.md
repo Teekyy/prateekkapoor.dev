@@ -1,50 +1,45 @@
-# Designing prateekkapoor.dev
+# Design philosophy
 
-This is Prateek’s personal website. He builds software, works with applied AI, loves anime and visual art, and is curious about what makes a virtual companion feel present. Let a visitor discover those interests through the art, the writing and the things they can try.
+Combine the intimacy of a narrow reading pane with the sense of presence found in anime and virtual companions. The art can hold your attention for a moment. When you start reading, the words should be the easiest thing to see.
 
-## See it before changing it
+## Let the reader settle in
 
-Run `npm run dev` if needed. Open the URLs below on the port Vite prints. The preview uses hash routes and lives outside the production entry point.
+Start with a comfortable line length and a strong left edge. Keep things you read together close enough to take in at a glance. A date belongs near the thought it qualifies, even when there’s room to push it to the other side of the screen.
 
-| Where | What to look for |
-| --- | --- |
-| `/` | Current homepage. Compare the weight of Prateek’s name with the eye. Read the bio at tablet width. |
-| `/preview/` | Proposed full page. Scroll from the glass face through experience and projects to the hand. |
-| `/preview/#/writing` | Searchable archive experiment. The entries are sample writing. |
-| `/preview/#/projects/asyncio-vs-threads` | Drag time through the schedule. Notice how the project timeline’s dots and lines become an explanation. |
-| `/preview/#/projects/vector-chunker` | Select a chunk, change overlap and watch which words survive. |
+Let a wider window buy more empty space. Use the width when distance tells the reader something, as it can with time, scale or a side-by-side comparison. On a phone, preserve the relationship even if the arrangement changes.
 
-## How the page should feel
+Use spacing, alignment and type to show what belongs together. Before adding a card, divider or label, try changing the space between things. A quiet page can still be compact.
 
-At first glance you see a face and a name. On a second look you catch the mesh in the cheek, the grain in the black, the movement in the hair. Aim for that same order of discovery in new work. A visitor should be able to read the page at rest.
+## Give the art a second look
 
-- **Glass face.** Keep the luminous eye, translucent material and anime influence. The mesh rewards a closer look. Leave the iris monochrome. On desktop anchor the art to the right and preserve the eye and mouth on wide monitors. The preview tests a full-height hero with bottom-left links that scroll away with it. From 768 to 1099px, let the face extend behind the copy, feathering darkness and blur under the words. Keep the eye sharp. On phones give it a band above the text.
-- **Experience.** A quiet left column holds the heading. On the right, set the role and its rose employer qualifier on one line where possible. Dates recede. Tell one short, concrete story per job. Stack on narrow screens. Preserve the empty space between the two artworks.
-- **Projects.** Keep the timeline as the default and reserve it for projects. Small hollow arrows sit on the axis only where more is available. Keep the existing hollow project node and gap mark. Filtered-out projects stay dimmed and blurred to preserve their place on the timeline. The preview hides filters. If they return, consider a few curated subjects that help someone browse across projects.
-- **Writing.** The hand pulls a rose thread out of an open network beside four selected pieces. Let the selection change without growing the homepage. “all writing” leads to a dedicated archive. On phones put the hand above the titles. Avoid a second hero between experience and projects.
-- **Future companion.** An idea for later. A small glass form with an internal network could open a conversation. A change in the portrait’s reflection could acknowledge it. Keep the lower right free of competing controls. No automatic chat prompts.
+Aim for a clear silhouette at first glance and something to discover up close. A fine mesh beneath translucent skin, a reflection in an eye or a thread pulled taut between points can suggest how something works while leaving room for imagination.
 
-## Detail and voice
+Let the artwork be luminous where it has the reader’s attention. Where it shares space with prose, soften the competing detail or let it fall away into black. Give the eye stretches of stillness between strong images. Use blur sparingly so that sharp edges, fine grain and deep shadows keep their contrast.
 
-Choose a favicon from something visible on the site, such as the lowercase p in the name, the portrait itself or the eventual companion. Revisit this once the other sections are ready.
+## Give color a job
 
-Use the near-black background and blue-gray text tokens. Reserve dusty rose for a thread or active node, deep rose for pressed states and pale rose for text highlights and hover. Check contrast against the actual background, particularly over art.
+Build the hierarchy in near-black, soft white and blue-gray first. Reserve the brightest text for the first thing to read. Let supporting details recede while staying legible.
 
-Use Urbanist for names and headings, Readex Pro for prose and Red Hat Mono sparingly for dates, controls and readouts. Keep prose at least 16px with relaxed leading, a 60–65 character measure and 64px desktop insets. Check wrapping at 390px. Use whitespace and type before reaching for borders. Skip card grids, logo walls, tag pills, glowing controls and decorative section numbers.
+- **Dusty rose** (`--color-accent`, `#a8646f`) is the preferred accent for emphasis that lasts. Use it for a phrase worth remembering, a selection that persists or a detail connecting the art to the interface.
+- **Pale rose** (`--color-accent-pale`, `#d9a3ac`) draws the eye more strongly. Use it for brief feedback, fine underlines and details that need extra contrast.
+- **Deep rose** (`--color-accent-deep`, `#8a4f58`) is available for a pressed state. Keep it off small text against dark backgrounds.
 
-Write in lowercase with natural exceptions for acronyms and proper names. Avoid middle dots between metadata. Write “chunk 2 of 4 includes words 12–27.” Put a color key next to the visualization if it needs one. Avoid generic claims about innovation. A specific question like “what did ‘it’ refer to?” gives someone a reason to move a slider.
+Use the same rose for the same purpose across the site. Check contrast where the text actually sits, including while scrolling over art. Aim for at least 4.5:1 for reading. If an accent gets lost over artwork, soften or darken the artwork behind it.
 
-## Interaction and accessibility
+## Make interaction easy to recognize
 
-- Keep text contrast at least 4.5:1 in all readable states. Give hover and keyboard focus clear emphasis. Aim for 44px touch targets.
-- Use a 4px or 8px spacing scale. Leave breathing room at the edges and align related elements. Keep qualifiers inline with their phrases. Use concentric radii when rounded elements nest.
-- Keep transitions calm and short, usually 100–300ms. Respect reduced motion. Let the reader advance content.
-- The network in `src/components/NodeNetwork.tsx` suggests embeddings and knowledge graphs. Keep it open and irregular with fine blue-gray edges, faint off-white points and gentle drift. Avoid glow and blur on the network itself.
+Rose means “look here”. It can highlight something with no action attached. Let the underline carry the meaning of a link.
 
-## Making the next mockup
+Leave text links unlined at rest. On hover, draw a fine pale rose line from left to right under the words and retract it on exit. Give keyboard focus a stronger mark and touch an immediate response. Make important actions clear from their wording and placement so nobody needs to hover to find them.
 
-1. Capture the current page with fonts loaded. Check 2560×1289, 1440×900, 820×1000 and 390×844. Inspect the full scroll as well as the individual section.
-2. Build the idea in preview/ with the real components, fonts and art. Reuse Hero, HandCanvas, NoiseOverlay and Projects. Keep experimental copy and routes there until approved.
-3. Vary one meaningful decision at a time. For example, compare an outline alone with the same outline on a fading line. Explain which one works better in context.
-4. For project pages, pose a small question and give the reader a working control. Show the consequence in the diagram or the text itself. Label simulations honestly. Let the reader start and stop movement.
-5. Try keyboard navigation, touch-sized controls, reduced motion, narrow widths, long titles, empty search and both ends of a scroll. Capture the result and link the working preview.
+## Use motion when it explains a change
+
+If the same things move, let the eye follow them. A reader switching views can track an item to its new position. A quick scroll can show where a section sits on the page. When someone opens a different page, take them there immediately.
+
+Keep feedback brief, let people interrupt movement and respect reduced motion. The final state should make sense on its own. Ambient movement can suggest life, but it should be quiet enough to forget while reading.
+
+## Sound like a person
+
+Use Urbanist for expressive type, Readex Pro for sustained reading and Red Hat Mono sparingly for precise details. Keep the voice conversational and mostly lowercase, preserving meaningful capitalization. Prefer a short sentence to a string of labels separated by dots.
+
+Start with the question that sparked the work. Describe the problem in concrete terms. When a reader could learn more by changing one thing and seeing what happens, give them that chance.
