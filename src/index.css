@@ -28,6 +28,11 @@ html, body {
   letter-spacing: 0.01em;
 }
 
+@media (forced-colors: none) {
+  html { scrollbar-width: none; }
+  html::-webkit-scrollbar { display: none; }
+}
+
 #root {
   min-height: 100dvh;
 }
