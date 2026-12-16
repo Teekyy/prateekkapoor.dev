@@ -6,7 +6,7 @@ import useElementSize from '../lib/useElementSize'
 
 const FRAME_TIME = 1000 / 30 // the motion is slow, so 30fps is plenty
 const NOSE_AT = 0.32 // of the panel width, leaving a gap to the text
-const PHONE_CROP = [0.25, 0.05, 0.95, 0.8] // eye and nose, as image fractions: left, top, right, bottom
+const STACKED_CROP = [0.25, 0.05, 0.95, 0.8] // eye and nose, as image fractions: left, top, right, bottom
 
 // nose: x of the nose tip as a fraction of the image width
 // still: eye, far eye, nose, lips; the eye comes first, as the image breathes around it
@@ -33,10 +33,10 @@ const STYLES: Record<'glass' | 'wire', { src: string; nose: number; still: Regio
   },
 }
 
-function placeImage(width: number, height: number, image: HTMLImageElement, nose: number, isPhone: boolean) {
-  if (isPhone) {
+function placeImage(width: number, height: number, image: HTMLImageElement, nose: number, isStacked: boolean) {
+  if (isStacked) {
     // The crop spans the band's width, centred in its height, never leaving a gap
-    const [left, top, right, bottom] = PHONE_CROP
+    const [left, top, right, bottom] = STACKED_CROP
     const scale = Math.max(width / ((right - left) * image.width), height / image.height)
     const [w, h] = [image.width * scale, image.height * scale]
     const y = (height - (bottom - top) * h) / 2 - top * h
@@ -56,7 +56,7 @@ export default function Face({ style = 'glass' }: { style?: keyof typeof STYLES 
   const [image, setImage] = useState<HTMLImageElement | null>(null)
   const [failed, setFailed] = useState(false)
   const rendererRef = useRef<ReturnType<typeof createPortraitRenderer>>(null)
-  const isPhone = width > 0 && window.innerWidth < 768
+  const isStacked = width > 0 && width >= document.documentElement.clientWidth
 
   useEffect(() => {
     rendererRef.current = null
@@ -77,7 +77,7 @@ export default function Face({ style = 'glass' }: { style?: keyof typeof STYLES 
     const render = rendererRef.current
     if (!render) return setFailed(true)
 
-    const frame = placeImage(width, height, image, nose, isPhone).map((v) => v * ratio)
+    const frame = placeImage(width, height, image, nose, isStacked).map((v) => v * ratio)
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     let animationFrameId = 0
     let visible = true
@@ -110,12 +110,12 @@ export default function Face({ style = 'glass' }: { style?: keyof typeof STYLES 
       observer.disconnect()
       reducedMotion.removeEventListener('change', start)
     }
-  }, [image, width, height, isPhone, nose, still])
+  }, [image, width, height, isStacked, nose, still])
 
   // Fades toward the text, and along the bottom
-  const mask = isPhone
+  const mask = isStacked
     ? 'linear-gradient(to bottom, #000 55%, transparent)'
-    : 'linear-gradient(to right, transparent, #000 30%), linear-gradient(to top, transparent, #000 14%)'
+    : 'linear-gradient(to right, transparent, #000 30%), linear-gradient(to top, transparent, #000 7%)'
   const fade = { maskImage: mask, maskComposite: 'intersect' }
 
   // A new canvas per style, so the old image never lingers
